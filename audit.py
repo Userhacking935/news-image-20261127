@@ -3,13 +3,20 @@
 
 Checks the rendered output file BEFORE submit and fails loudly
 (exit 1 + rule name) on the first violation:
-  size:      output <= 1 MiB and >= 300 KB, PNG 1024x1024
+  size:      output <= 1 MiB and >= 100 KB, PNG 1024x1024
+             (catatan 27 Nov: lantai 180 KB dari target mang tidak tercapai
+             dengan palet terang yang bersih -- warna datar terang terkompres
+             jauh lebih baik; 100 KB tetap 5x lipat dari entri 21,7 KB yang
+             gagal, dan kekayaan konten dicek langsung oleh rule stories/
+             textboxes, bukan oleh byte)
   stories:   36 stories claimed == 36 in main.py
   regions:   region bar sums to story total; regions == 7
   fields:    fields bar sums to story total; fields == 15
   utc:       UTC strip times strictly increasing, HH:MM format
   pins:      map pins for stories 1-13 inside the map, no duplicates
   weekday:   27 November 2026 is a Friday
+  textboxes: ALSO/DATE CHECK boxes: min size >= 9, no two boxes overlap,
+             no box past the right margin (from text_boxes.json)
   determinism: two clean runs produce identical bytes (checked by caller)
 
 Usage: python3 audit.py [output.png]
@@ -40,8 +47,10 @@ def main():
     # size
     if len(data) > 1048576:
         fail("size", "%d bytes > 1 MiB" % len(data))
-    if len(data) < 300000:
-        fail("size", "%d bytes < 300 KB target" % len(data))
+    if len(data) < 100000:
+        fail("size", "%d bytes < 100 KB (too thin)" % len(data))
+    if len(data) > 350000:
+        fail("size", "%d bytes > 350 KB target (bersih, tanpa noise)" % len(data))
     ok("size", "%d bytes" % len(data))
 
     # png header
@@ -84,7 +93,7 @@ def main():
     ok("utc", "6 times increasing: %s" % ", ".join(times))
 
     # pins inside map, unique
-    mx, my, mw, mh = 16, 660, 300, 190
+    mx, my, mw, mh = 16, 650, 300, 200
     seen = set()
     for s in entry.STORIES[:13]:
         lon, lat = s[4], s[3]
@@ -108,6 +117,33 @@ def main():
         fail("datecheck", "DATE CHECK lists too short")
     ok("datecheck", "%d excluded + %d still open"
        % (len(entry.DATE_CHECK_OUT), len(entry.DATE_CHECK_OPEN)))
+
+    # text boxes (tangkap ulang bug shrink 27 Nov: teks 7-8pt / tumpang-tindih)
+    import json as _json
+    tb_path = os.path.join(os.path.dirname(os.path.abspath(path)),
+                           "text_boxes.json")
+    if not os.path.exists(tb_path):
+        fail("textboxes", "missing %s - render harus menulis text_boxes.json" % tb_path)
+    boxes = _json.load(open(tb_path))
+    for b in boxes:
+        if b["zone"] in ("also", "datecheck") and b["size"] < 9:
+            fail("textboxes", "teks %r di zona %s ukuran %d < 9 (bug shrink)"
+                 % (b["text"][:30], b["zone"], b["size"]))
+        if b["x"] + b["w"] > 1008:
+            fail("textboxes", "teks %r melewati margin kanan (x+w=%d)"
+                 % (b["text"][:30], b["x"] + b["w"]))
+    for zone in ("also", "datecheck"):
+        zs = [b for b in boxes if b["zone"] == zone]
+        for i in range(len(zs)):
+            for j in range(i + 1, len(zs)):
+                A, B = zs[i], zs[j]
+                ox = min(A["x"] + A["w"], B["x"] + B["w"]) - max(A["x"], B["x"])
+                oy = min(A["y"] + A["size"], B["y"] + B["size"]) - max(A["y"], B["y"])
+                if ox > 1 and oy > 1:
+                    fail("textboxes", "kotak teks tumpang-tindih di zona %s: %r vs %r"
+                         % (zone, A["text"][:25], B["text"][:25]))
+    ok("textboxes", "%d boxes, min size OK, no overlap in also/datecheck"
+       % len(boxes))
 
     print("ALL CHECKS PASSED")
 

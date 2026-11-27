@@ -14,6 +14,7 @@ BY THE NUMBERS, region bar, fields bar, 3 lead panels + 10 grid panels
 (all drawn scenes), UTC strip, dot-matrix world map with numbered pins
 beside the AND ALSO list (stories 14-36), DATE CHECK box, footer.
 """
+import json
 import math
 import os
 import random
@@ -207,6 +208,8 @@ class Atlas:
             self.glyphs[(cp, wt)] = (xo, yo, w, h, adv,
                                      data[doff:doff + dlen])
         self._scaled = {}
+        self.log = []  # (x, y_top, w, size, text, zone) per draw
+        self.zone = None  # set by render(): 'also' / 'datecheck'
 
     def _scaled_glyph(self, cp, bold, size):
         key = (cp, 1 if bold else 0, size)
@@ -280,6 +283,7 @@ class Atlas:
                                 cv.px[i + 1] = (color[1] * a + cv.px[i + 1] * ia) // 255
                                 cv.px[i + 2] = (color[2] * a + cv.px[i + 2] * ia) // 255
             cx += adv
+        self.log.append((x, y_top, cx - x, size, text, self.zone))
         return cx
 
 
@@ -310,15 +314,18 @@ def draw_lines(cv, atlas, x, y_top, lines, size, color, bold=False,
 
 
 def fit_one_line(cv, atlas, x, y_top, text, size, max_w, color, bold=False,
-                 min_size=7):
-    s = size
-    while s > min_size and atlas.width(text, s, bold) > max_w:
-        s -= 1
+                 min_size=None):
+    # PERBAIKAN 27 Nov (bug teks tumpang-tindih): JANGAN PERNAH mengecilkan
+    # ukuran font demi muat. Loop shrink lama menurunkan ALSO/DATE CHECK ke
+    # 7-8pt, dan pada ukuran itu resampling bilinear atlas 72pt->8pt
+    # meleburkan goresan huruf hingga teks tampak bertumpuk tak terbaca
+    # (ALSO #15/#21/#22/#24/#26/#28-33 di 8pt; DATE CHECK kiri di 7pt).
+    # Aturan baru: gambar pada ukuran yang diminta, potong dengan ellipsis.
     t = text
-    while atlas.width(t, s, bold) > max_w and len(t) > 1:
+    while atlas.width(t, size, bold) > max_w and len(t) > 1:
         t = t[:-2] + "\u2026"
-    atlas.draw(cv, x, y_top, t, s, color, bold)
-    return s
+    atlas.draw(cv, x, y_top, t, size, color, bold)
+    return size
 
 # ---------------------------------------------------------------- data
 # Every story below happened, or was first reported, on Friday 27 November
@@ -575,18 +582,18 @@ def _buildings(cv, x, y, w, h, c, seed):
         bw = rnd.randrange(10, 26)
         bh = rnd.randrange(int(h * 0.3), int(h * 0.85))
         cv.fill_rect(bx, y + h - bh, bw, bh, c)
-        for wy in range(y + h - bh + 4, y + h - 4, 8):
-            for wx in range(bx + 2, bx + bw - 3, 6):
-                if rnd.random() < 0.5:
+        for wy in range(y + h - bh + 4, y + h - 4, 6):
+            for wx in range(bx + 2, bx + bw - 3, 4):
+                if rnd.random() < 0.65:
                     cv.fill_rect(wx, wy, 2, 3, (255, 220, 120))
         bx += bw + 2
 
 
 def scene_drone(cv, x, y, w, h):
-    _sky(cv, x, y, w, h, (38, 32, 58), (168, 84, 48))
+    _sky(cv, x, y, w, h, (244, 236, 220), (250, 243, 228))
     for sx, sy in [(x + 20, y + 12), (x + w - 30, y + 20), (x + w // 2, y + 8)]:
         cv.disc(sx, sy, 1, (255, 252, 244))
-    cv.fill_rect(x, y + h - 26, w, 26, (52, 44, 40))
+    cv.fill_rect(x, y + h - 26, w, 26, (232, 214, 170))
     # radar dish
     cx, cy = x + w // 4, y + h - 26
     cv.line(cx, cy, cx - 18, cy - 26, (220, 220, 210), 3)
@@ -606,21 +613,21 @@ def scene_drone(cv, x, y, w, h):
 
 
 def scene_gaza(cv, x, y, w, h):
-    _sky(cv, x, y, w, h, (210, 170, 120), (120, 90, 70))
-    _buildings(cv, x, y + 10, w, h - 10, (70, 58, 52), 11)
+    _sky(cv, x, y, w, h, (240, 226, 192), (250, 242, 222))
+    _buildings(cv, x, y + 10, w, h - 10, (150, 118, 82), 11)
     for sx in (x + int(w * 0.25), x + int(w * 0.6), x + int(w * 0.85)):
-        cv.ellipse(sx, y + 18, 10, 26, (120, 112, 104))
-        cv.ellipse(sx + 4, y + 6, 7, 18, (140, 132, 122))
-    cv.fill_rect(x, y + h - 8, w, 8, (50, 42, 38))
+        cv.ellipse(sx, y + 18, 10, 26, (205, 198, 188))
+        cv.ellipse(sx + 4, y + 6, 7, 18, (220, 214, 204))
+    cv.fill_rect(x, y + h - 8, w, 8, (205, 188, 152))
     cv.disc(x + int(w * 0.78), y + int(h * 0.62), 12, (255, 150, 40))
     cv.disc(x + int(w * 0.78), y + int(h * 0.62), 6, (255, 220, 120))
 
 
 def scene_storm(cv, x, y, w, h):
-    _sky(cv, x, y, w, h, (70, 80, 95), (150, 160, 175))
-    _cloud(cv, x + 10, y + 16, 1.4, (60, 68, 82))
-    _cloud(cv, x + int(w * 0.55), y + 10, 1.2, (60, 68, 82))
-    _cloud(cv, x + int(w * 0.3), y + 30, 1.0, (90, 98, 112))
+    _sky(cv, x, y, w, h, (214, 226, 238), (242, 244, 246))
+    _cloud(cv, x + 10, y + 16, 1.4, (255, 252, 244))
+    _cloud(cv, x + int(w * 0.55), y + 10, 1.2, (255, 252, 244))
+    _cloud(cv, x + int(w * 0.3), y + 30, 1.0, (200, 208, 220))
     # parade balloon
     bx, by = x + int(w * 0.5), y + int(h * 0.42)
     cv.ellipse(bx, by, 26, 18, (168, 30, 34))
@@ -630,11 +637,11 @@ def scene_storm(cv, x, y, w, h):
     cv.fill_rect(bx - 2, by + 16, 4, 12, (120, 100, 80))
     # rain
     rnd = random.Random(7)
-    for _ in range(26):
+    for _ in range(48):
         rx = x + rnd.randrange(w)
         ry = y + rnd.randrange(h)
         cv.line(rx, ry, rx - 3, ry + 9, (200, 210, 225), 1)
-    cv.fill_rect(x, y + h - 14, w, 14, (52, 58, 70))
+    cv.fill_rect(x, y + h - 14, w, 14, (198, 204, 214))
     cv.fill_rect(x, y + h - 14, w, 2, (255, 220, 120))
 
 
@@ -651,18 +658,18 @@ def scene_migration(cv, x, y, w, h):
     # dotted route
     for i in range(9):
         cv.disc(x + 12 + i * 9, y + h - 34 + (i % 2) * 3, 2, (168, 30, 34))
-    cv.fill_rect(x, y + h - 22, w, 22, (70, 90, 70))
+    cv.fill_rect(x, y + h - 22, w, 22, (140, 175, 130))
     _buildings(cv, x, y + h - 44, w, 24, (90, 80, 70), 23)
 
 
 def scene_chess(cv, x, y, w, h):
-    cv.fill_rect(x, y, w, h, (120, 86, 52))
+    cv.fill_rect(x, y, w, h, (244, 238, 224))
     bs = min(w, h - 8)
     bx, by = x + (w - bs) // 2, y + 4
     sq = bs // 8
     for r in range(8):
         for c in range(8):
-            col = (240, 220, 190) if (r + c) % 2 == 0 else (60, 42, 30)
+            col = (250, 244, 230) if (r + c) % 2 == 0 else (96, 64, 40)
             cv.fill_rect(bx + c * sq, by + r * sq, sq, sq, col)
     # pieces: white king, black queen, pawns
     for (pr, pc, col) in [(7, 4, (250, 248, 240)), (0, 3, (25, 20, 18)),
@@ -672,7 +679,7 @@ def scene_chess(cv, x, y, w, h):
         cy = by + pr * sq + sq // 2
         cv.disc(cx, cy, sq // 2 - 1, col)
         cv.disc(cx, cy - 1, 2, (168, 30, 34) if col[0] > 200 else (255, 220, 120))
-    cv.fill_rect(x, y + h - 6, w, 6, (40, 30, 22))
+    cv.fill_rect(x, y + h - 6, w, 6, (140, 110, 70))
 
 
 def scene_court(cv, x, y, w, h):
@@ -695,11 +702,11 @@ def scene_court(cv, x, y, w, h):
 
 
 def scene_courtroom(cv, x, y, w, h):
-    cv.fill_rect(x, y, w, h, (96, 74, 58))
-    cv.fill_rect(x, y, w, 10, (70, 54, 42))
+    cv.fill_rect(x, y, w, h, (244, 238, 224))
+    cv.fill_rect(x, y, w, 10, (220, 204, 172))
     # judge bench
-    cv.fill_rect(x + 8, y + int(h * 0.42), w - 16, h - int(h * 0.42) - 8, (120, 88, 60))
-    cv.fill_rect(x + 8, y + int(h * 0.42), w - 16, 6, (150, 112, 76))
+    cv.fill_rect(x + 8, y + int(h * 0.42), w - 16, h - int(h * 0.42) - 8, (198, 168, 118))
+    cv.fill_rect(x + 8, y + int(h * 0.42), w - 16, 6, (220, 192, 140))
     # judge figure
     jx, jy = x + w // 2, y + int(h * 0.30)
     cv.disc(jx, jy, 9, (210, 180, 150))
@@ -717,13 +724,13 @@ def scene_courtroom(cv, x, y, w, h):
 
 
 def scene_tanker(cv, x, y, w, h):
-    _sky(cv, x, y, w, h, (150, 170, 190), (210, 220, 230))
+    _sky(cv, x, y, w, h, (200, 220, 236), (242, 245, 248))
     _cloud(cv, x + 10, y + 10, 1.0)
     sea_y = y + int(h * 0.55)
-    cv.fill_rect(x, sea_y, w, h - (sea_y - y), (24, 68, 110))
+    cv.fill_rect(x, sea_y, w, h - (sea_y - y), (86, 142, 192))
     for wy in (sea_y + 8, sea_y + 20, sea_y + 32):
         for wx in range(x + 4, x + w - 4, 18):
-            cv.line(wx, wy, wx + 10, wy, (140, 190, 220), 1)
+            cv.line(wx, wy, wx + 10, wy, (220, 235, 245), 1)
     # capsized hull, tilted
     hx, hy = x + w // 2, sea_y - 6
     cv.poly([(hx - 42, hy - 14), (hx + 38, hy - 26), (hx + 44, hy - 8),
@@ -732,7 +739,7 @@ def scene_tanker(cv, x, y, w, h):
     cv.ellipse(hx + 30, hy - 30, 12, 8, (90, 90, 88))
     cv.ellipse(hx + 34, hy - 38, 8, 6, (120, 120, 118))
     # oil sheen
-    cv.ellipse(hx, sea_y + 12, 40, 5, (40, 30, 60))
+    cv.ellipse(hx, sea_y + 12, 40, 5, (60, 45, 80))
 
 
 def scene_chart(cv, x, y, w, h):
@@ -757,10 +764,10 @@ def scene_chart(cv, x, y, w, h):
 
 
 def scene_rocket(cv, x, y, w, h):
-    _sky(cv, x, y, w, h, (16, 22, 48), (48, 60, 110))
+    _sky(cv, x, y, w, h, (200, 220, 240), (246, 242, 234))
     rnd = random.Random(3)
     for _ in range(22):
-        cv.disc(x + rnd.randrange(w), y + rnd.randrange(h), 1, (255, 252, 244))
+        cv.disc(x + rnd.randrange(w), y + rnd.randrange(h), 1, (180, 190, 205))
     rx, ry = x + w // 2, y + int(h * 0.42)
     cv.poly([(rx, ry - 30), (rx - 12, ry + 6), (rx + 12, ry + 6)], (230, 230, 225))
     cv.fill_rect(rx - 12, ry + 6, 24, 16, (240, 240, 235))
@@ -769,7 +776,7 @@ def scene_rocket(cv, x, y, w, h):
     cv.disc(rx, ry - 8, 4, (29, 58, 95))
     cv.poly([(rx - 7, ry + 22), (rx + 7, ry + 22), (rx, ry + 40)], (255, 190, 60))
     cv.poly([(rx - 4, ry + 22), (rx + 4, ry + 22), (rx, ry + 32)], (255, 120, 30))
-    cv.fill_rect(x, y + h - 10, w, 10, (30, 40, 70))
+    cv.fill_rect(x, y + h - 10, w, 10, (205, 192, 168))
 
 
 def scene_parliament(cv, x, y, w, h):
@@ -787,7 +794,7 @@ def scene_parliament(cv, x, y, w, h):
 
 
 def scene_cricket(cv, x, y, w, h):
-    cv.fill_rect(x, y, w, h, (90, 140, 80))
+    cv.fill_rect(x, y, w, h, (150, 190, 135))
     # pitch
     cv.fill_rect(x + w // 2 - 16, y + 6, 32, h - 12, (210, 190, 150))
     cv.line(x + w // 2 - 16, y + 6, x + w // 2 - 16, y + h - 6, (255, 252, 244), 1)
@@ -807,10 +814,10 @@ def scene_cricket(cv, x, y, w, h):
 
 
 def scene_satellite(cv, x, y, w, h):
-    _sky(cv, x, y, w, h, (12, 18, 44), (40, 52, 96))
+    _sky(cv, x, y, w, h, (226, 232, 242), (246, 244, 238))
     rnd = random.Random(5)
     for _ in range(26):
-        cv.disc(x + rnd.randrange(w), y + rnd.randrange(h), 1, (255, 252, 244))
+        cv.disc(x + rnd.randrange(w), y + rnd.randrange(h), 1, (170, 180, 195))
     # small planet in the corner, fully inside the scene
     px, py = x + w - 26, y + h - 20
     cv.disc(px, py, 13, (40, 90, 140))
@@ -1015,6 +1022,21 @@ def draw_also(cv, atlas, x, y, w, h):
                    (255, 252, 244), True)
 
 
+def _paper_fibre(cv):
+    """Serat kertas koran: bintik jarang (0,4% piksel), gelap 8-12 saja.
+    Terstruktur + deterministik, menambah tekstur tanpa mengaburkan teks
+    dan tanpa membuat PNG membengkak seperti grain() acak rapat."""
+    rnd = random.Random(20261127)
+    for _ in range(4200):
+        x = rnd.randrange(cv.w)
+        y = rnd.randrange(cv.h)
+        d = rnd.randrange(8, 13)
+        i = (y * cv.w + x) * 3
+        cv.px[i] = max(0, cv.px[i] - d)
+        cv.px[i + 1] = max(0, cv.px[i + 1] - d)
+        cv.px[i + 2] = max(0, cv.px[i + 2] - d)
+
+
 def render():
     cv = Canvas(W, H, PAPER)
     atlas = Atlas(os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -1037,7 +1059,9 @@ def render():
     tw = atlas.width(title, 50, True)
     atlas.draw(cv, (W - int(tw)) // 2, 26, title, 50, INK, True)
     cv.fill_rect(16, 78, W - 32, 2, RED)
-    sub = "ONE DAY OF WORLD NEWS, ONE PICTURE \u00b7 EVERY STORY FROM THIS FRIDAY"
+    sub = ("ONE DAY OF WORLD NEWS, ONE PICTURE \u00b7 %d STORIES \u00b7 %d REGIONS "
+           "\u00b7 %d FIELDS \u00b7 %d SOURCES" % (n_stories, n_regions, n_fields,
+                                                   n_sources))
     sw = atlas.width(sub, 11, False)
     atlas.draw(cv, (W - int(sw)) // 2, 82, sub, 11, GREY, False)
 
@@ -1049,37 +1073,25 @@ def render():
     tw = atlas.width(teas, tsize, False)
     atlas.draw(cv, (W - int(tw)) // 2, 96, teas, tsize, INK, False)
 
-    # ---- stats strip (112-138)
-    stats = [(str(n_stories), "STORIES"), (str(n_regions), "REGIONS"),
-             (str(n_fields), "FIELDS"), (str(n_sources), "SOURCES")]
-    cw = (W - 32) // 4
+    # ---- SATU strip BY THE NUMBERS (112-158): 6 angka raksasa, jarak lega
+    # PERBAIKAN 27 Nov: hapus penumpukan 3 baris teks kecil (stats cards +
+    # BY THE NUMBERS kecil + fields bar). Hitungan pindah ke sub-line
+    # masthead; region bar tinggal garis warna tipis tanpa label teks.
     y0 = 112
-    cv.fill_rect(16, y0, W - 32, 26, LIGHT)
-    cv.rect(16, y0, W - 32, 26, INK, 1)
-    for i, (num, lab) in enumerate(stats):
+    cv.fill_rect(16, y0, W - 32, 46, LIGHT)
+    cv.rect(16, y0, W - 32, 46, INK, 1)
+    cw = (W - 32) // 6
+    for i, (num, lab) in enumerate(NUMBERS):
         cx = 16 + i * cw
         if i:
-            cv.fill_rect(cx, y0 + 4, 1, 18, GREY)
-        nw = int(atlas.width(num, 20, True))
-        lw = int(atlas.width(lab, 11, True))
-        ux = cx + (cw - nw - 6 - lw) // 2
-        atlas.draw(cv, ux, y0 + 3, num, 20, RED, True)
-        atlas.draw(cv, ux + nw + 6, y0 + 10, lab, 11, INK, True)
-
-    # ---- BY THE NUMBERS (140-168)
-    y0 = 140
-    atlas.draw(cv, 16, y0 + 8, "BY THE", 10, RED, True)
-    atlas.draw(cv, 16, y0 + 19, "NUMBERS", 10, RED, True)
-    cw = (W - 32 - 84) // 6
-    for i, (num, lab) in enumerate(NUMBERS):
-        cx = 16 + 84 + i * cw
-        nw = atlas.width(num, 15, True)
-        atlas.draw(cv, cx + (cw - int(nw)) // 2, y0 + 2, num, 15, INK, True)
+            cv.fill_rect(cx, y0 + 6, 1, 34, GREY)
+        nw = atlas.width(num, 26, True)
+        atlas.draw(cv, cx + (cw - int(nw)) // 2, y0 + 4, num, 26, RED, True)
         lw = atlas.width(lab, 8, False)
-        atlas.draw(cv, cx + (cw - int(lw)) // 2, y0 + 19, lab, 8, GREY, False)
+        atlas.draw(cv, cx + (cw - int(lw)) // 2, y0 + 32, lab, 8, GREY, False)
 
-    # ---- region bar (172-186)
-    y0 = 172
+    # ---- region bar tipis tanpa label teks (164-172)
+    y0 = 164
     bx = 16
     tot = float(n_stories)
     for r in REGION_ORDER:
@@ -1087,26 +1099,17 @@ def render():
         if not c:
             continue
         seg = int(round(c / tot * (W - 32)))
-        cv.fill_rect(bx, y0, seg, 14, REGION_COLORS[r])
-        label = "%s %d" % (r.upper(), c)
-        if atlas.width(label, 9, True) < seg - 6:
-            atlas.draw(cv, bx + 4, y0 + 2, label, 9, (255, 252, 244), True)
+        cv.fill_rect(bx, y0, seg, 8, REGION_COLORS[r])
         bx += seg
 
-    # ---- fields bar (188-198)
-    y0 = 188
-    parts = ["%s %d" % (f, fields[f]) for f in sorted(fields, key=lambda k: -fields[k])]
-    ftext = "%d FIELDS \u2014 %s" % (n_fields, " \u00b7 ".join(parts))
-    fit_one_line(cv, atlas, 16, y0, ftext, 10, W - 32, INK, False)
-
-    # ---- leads (202-358)
-    y0 = 202
+    # ---- leads (180-336)
+    y0 = 180
     lh = 156
     lw = (W - 32 - 14) // 3
     for i, s in enumerate(STORIES[:3]):
         draw_panel(cv, atlas, 16 + i * (lw + 7), y0, lw, lh, s, lead=True)
 
-    # ---- grid rows (358-638)
+    # ---- grid rows (336-628)
     gy = y0 + lh
     gh = 146
     gw = (W - 32 - 28) // 5
@@ -1116,7 +1119,7 @@ def render():
             draw_panel(cv, atlas, 16 + col * (gw + 7), gy + row * gh, gw, gh,
                        s, lead=False)
 
-    # ---- UTC strip (638-660)
+    # ---- UTC strip (628-650)
     y0 = gy + 2 * gh
     cv.fill_rect(16, y0, W - 32, 22, NAVY)
     atlas.draw(cv, 22, y0 + 5, "THE DAY IN UTC", 11, (255, 220, 120), True)
@@ -1128,18 +1131,21 @@ def render():
         if lw < cw - 52:
             atlas.draw(cv, cx + 44, y0 + 6, lab, 9, (200, 205, 215), False)
 
-    # ---- map + ALSO (660-850)
+    # ---- map + ALSO (650-850)
     y0 = y0 + 22
-    band_h = 190
+    band_h = 200
     draw_map(cv, atlas, 16, y0, 300, band_h)
-    atlas.draw(cv, 16, y0 + band_h + 4, "WHERE IT HAPPENED \u2014 PINS 1\u201313",
+    atlas.draw(cv, 16, y0 + band_h - 11, "WHERE IT HAPPENED \u2014 PINS 1\u201313",
                9, GREY, True)
+    atlas.zone = "also"
     draw_also(cv, atlas, 328, y0, W - 328 - 16, band_h)
+    atlas.zone = None
 
     # ---- DATE CHECK
+    atlas.zone = "datecheck"
     y0 = y0 + band_h + 12
-    cv.fill_rect(16, y0, W - 32, 102, (238, 232, 214))
-    cv.rect(16, y0, W - 32, 102, RED, 1)
+    cv.fill_rect(16, y0, W - 32, 104, (238, 232, 214))
+    cv.rect(16, y0, W - 32, 104, RED, 1)
     atlas.draw(cv, 24, y0 + 6, "DATE CHECK \u2014 THESE ARE NOT 27 NOVEMBER",
                12, RED, True)
     cv.fill_rect(24, y0 + 22, W - 48, 1, RED)
@@ -1163,7 +1169,8 @@ def render():
         fit_one_line(cv, atlas, rx + 12, cy, txt, 9, W - 32 - rx + 8, INK, False)
 
     # ---- footer
-    y0 = y0 + 102 + 4
+    atlas.zone = None
+    y0 = y0 + 104 + 4
     legend = ("HOW SURE: OFFICIAL = government or institution \u00b7 "
               "CONFIRMED = 2+ outlets \u00b7 REPORTED = 1 outlet \u00b7 "
               "CLAIM = one side's claim \u00b7 SCHEDULED = set for today")
@@ -1178,7 +1185,10 @@ def render():
                "REGIONS \u00b7 %d FIELDS." % (n_stories, n_regions, n_fields),
                10, INK, False)
 
-    cv.grain()
+    # grain() DIHAPUS 27 Nov: noise +-2 di 1M piksel membuat PNG 860 KB
+    # dan mengaburkan teks kecil. Target baru 180-350 KB, bersih.
+    _paper_fibre(cv)
+    cv.text_boxes = atlas.log
     return cv
 
 
@@ -1191,6 +1201,10 @@ def main():
     with open(path, "wb") as f:
         f.write(data)
     os.chmod(path, 0o644)
+    boxes = [{"x": b[0], "y": b[1], "w": b[2], "size": b[3],
+              "text": b[4], "zone": b[5]} for b in cv.text_boxes]
+    with open(os.path.join(outdir, "text_boxes.json"), "w") as f:
+        json.dump(boxes, f)
     import hashlib
     print("wrote %s %d bytes sha256=%s" % (path, len(data),
                                            hashlib.sha256(data).hexdigest()))
