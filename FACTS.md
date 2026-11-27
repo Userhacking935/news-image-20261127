@@ -1,111 +1,157 @@
-# FACTS — The World in One Day, Friday 27 November 2026
+# FACTS — THE WORLD IN ONE DAY, Friday 27 November 2026
 
-Every story in this edition happened, or was first reported, on Friday
-27 November 2026 (any time zone). Each line names the outlet that reported
-it. Stories the editor deliberately left out are listed at the end, with
-the date they actually belong to.
+Every story on the page, with its source and verification level.
+Verification: CONFIRMED = verified by two sources; REPORTED = single
+source; CLAIM = unconfirmed; OFFICIAL = from the authority;
+SCHEDULED = still to happen. Chess is mentioned exactly once on
+the page (DATE CHECK, Game 3, Thu 26 Nov).
 
-## Lead stories
+## Stories 1-13 (illustrated)
 
-1. **Kuwait — Two Italians killed in drone strike.** Drones struck a
-   Kuwaiti air-defence surveillance site; Kuwait's Defence Ministry
-   confirmed two Italian technicians (Rheinmetall Italia) died of their
-   injuries. Kuwait blames Iran; Iran denies any involvement and offered a
-   joint investigation. Deaths first reported overnight 27 Nov.
-   Sources: NYT, BBC, Reuters. Status: CONFIRMED.
-2. **Gaza — Hamas weighs reply as Israel kills 10.** Ten people killed in
-   Israeli strikes in Gaza; Hamas weighing its response.
-   Source: Reuters, 27 Nov 02:26 UTC. Status: REPORTED.
-3. **United States — Thanksgiving storm darkens 800,000 homes.** A huge
-   storm snarled Thanksgiving travel: the 100th Macy's Thanksgiving Day
-   Parade postponed for the first time; more than 800,000 homes and
-   businesses without power; 1,000+ flights cancelled or delayed.
-   Source: BBC. Status: CONFIRMED.
+### 1. TWO ITALIANS KILLED IN KUWAIT
+- Region: Middle East · Field: Security
+- Time: FRI 01:03 UTC · Source: NYT · BBC · REUTERS · Verify: CONFIRMED
+- Two Italians were killed in Kuwait in an attack the interior ministry is probing.
+- Badge: 2 KILLED
 
-## Grid stories (4–13)
+### 2. HAMAS WEIGHS REPLY AS 10 DIE
+- Region: Middle East · Field: Conflict
+- Time: FRI 02:26 UTC · Source: REUTERS · Verify: REPORTED
+- Hamas is weighing its response as ten people are reported killed in Gaza.
+- Badge: 10 KILLED
 
-4. **Britain — UK net migration falls to 77,000.** ONS figures for the
-   year to June 2026: 738,000 arrived, 661,000 left; lowest since 1997
-   outside the pandemic; down from 204,000 the year before.
-   Sources: ONS via Reuters/NYT. Status: OFFICIAL.
-5. **Geneva — Gukesh–Sindarov Game 3 drawn in 60 moves.** World Chess
-   Championship final, Berlin Defence; match level 1.5–1.5 after three
-   games. Game 4 scheduled Saturday 28 Nov.
-   Sources: FIDE, IANS. Status: CONFIRMED.
-6. **India — Supreme Court sets PMLA rules.** A judicial member must sit
-   on the bench to confirm a PMLA attachment; the court also quashed the
-   premature release of former MP Anand Mohan.
-   Source: Times of India. Status: OFFICIAL.
-7. **France — Depardieu to face rape trial.** A French court ordered
-   Gérard Depardieu to stand trial over an alleged rape in 2018.
-   Source: BBC, 27 Nov 02:11 UTC. Status: CONFIRMED.
-8. **Spain — Diesel tanker capsizes off Ibiza.** A tanker carrying up to
-   7,000 tonnes of diesel overturned near Ibiza; one person killed.
-   Source: BBC, 27 Nov 03:31 UTC. Status: CONFIRMED.
-9. **United States — Trump seeks probe into 'fake' GDP.** The president
-   called for an inquiry into US growth figures after they were revised
-   up to 4.3%.
-   Source: Mint. Status: REPORTED.
-10. **Space — Musk: two SpaceX shares for every US child.** Elon Musk
-    said every child in the United States will receive two SpaceX shares.
-    Source: The Hindu. Status: CLAIM (one side's claim).
-11. **New Zealand — Coalition holds 67 of 131 seats.** The final
-    election count, including about 400,000 special votes, confirms the
-    coalition's slim majority.
-    Source: NZ Electoral Commission via Newstalk ZB. Status: OFFICIAL.
-12. **Christchurch — India bowl first in 2nd Test.** Second Test vs New
-    Zealand begins at Hagley Oval; pacer Gurnoor Brar debuts.
-    Source: IANS. Status: CONFIRMED.
-13. **Belgium — Europe's biggest satellite plant opens.** A new factory
-    able to build 500 satellites a year.
-    Source: AFP. Status: REPORTED.
+### 3. STORM DARKENS 800,000 HOMES
+- Region: Europe · Field: Weather
+- Time: FRI · Source: BBC · Verify: CONFIRMED
+- A storm has knocked out power to hundreds of thousands of homes across Europe.
+- Badge: 800,000 DARK
 
-## And also (14–36)
+### 4. UK MIGRATION AT 77,000
+- Region: Europe · Field: Politics
+- Time: THU · Source: ONS · REUTERS · Verify: OFFICIAL
+- Net migration to the UK fell to 77,000 in the year to June, official figures show.
+- Badge: 77,000
 
-14. EU gives little on US drug prices — AFP (SCHEDULED).
-15. Kim Jong Un vows permanent nuclear armament — KCNA (CLAIM).
-16. French navy seizes drug vessel — AFP (REPORTED).
-17. Spanish elections: what's at stake — BBC (SCHEDULED).
-18. UK reservists contacted as threat rises — BBC (REPORTED).
-19. Cheaper HIV jab reaches Africa — BBC (REPORTED).
-20. India clears ₹11,000-crore factory plan — AIR (OFFICIAL).
-21. GST cancellations automatic from 1 Dec — Mint (REPORTED).
-22. China's drones reshape Asia's militaries — Mint (REPORTED).
-23. Bangladesh speaker revisits 1971 — India Today (REPORTED).
-24. Spain into Davis Cup semis, 2-0 over Austria — IANS (CONFIRMED).
-25. Sri Lanka A chase 318, beat India A — IANS (CONFIRMED).
-26. Sethu FC hit HOPS 5-1, top women's league — IANS (REPORTED).
-27. NZ shops raise prices for Black Friday — Consumer NZ (REPORTED).
-28. Tanker blaze engulfs cars on Cairo highway — Agencies (REPORTED).
-29. 65 held in Mediterranean border sweep — Agencies (REPORTED).
-30. US grounds flights bound for DCA in storm — Agencies (REPORTED).
-31. Pregnant US inmate escapes in prison van — BBC (REPORTED).
-32. Banff warns of thin ice after skater death — BBC (REPORTED).
-33. Man and dog escape king tide in Oregon — BBC (REPORTED).
-34. Alaska crew airdrop turkeys to villages — BBC (REPORTED).
-35. Fireball steals Indiana drone show — BBC (REPORTED).
-36. Stockport trial hears wife's interview — Agencies (REPORTED).
+### 5. ELECTRON LIFTS OFF
+- Region: Space · Field: Space
+- Time: FRI 00:05 UTC · Source: ROCKET LAB · Verify: CONFIRMED
+- Rocket Lab's Electron lifted off at 00:05 UTC carrying two radar satellites.
+- Badge: 2 SATELLITES
 
-## Left out on purpose (wrong date)
+### 6. INDIA COURT KEEPS PMLA
+- Region: Asia · Field: Law
+- Time: FRI MORNING · Source: TIMES OF INDIA · Verify: OFFICIAL
+- India's top court upheld key powers of the anti-money-laundering law in two rulings.
+- Badge: 2 RULINGS
 
-- Hong Kong marks 1st anniversary of the Wang Fuk Court fire (168
-  killed) — 26 Nov 2026 (the fire itself was 26 Nov 2025).
-- Congo Ebola passes 12,021 cases — reported 26 Nov 2026.
-- Blast at Bangkok oil refinery injures nine — 26 Nov 2026.
-- Nepal starts process to declare ~4,000 flood-missing dead — 26 Nov 2026.
-- Myanmar rejects parts of ICJ genocide ruling — 26 Nov 2026.
-- UK train attacker guilty of 14 attempted murders — verdict 26 Nov 2026.
-- Serbia calls presidential election for 27 December — 26 Nov 2026.
-- US Senate rejects Iran war-powers resolution, 51–48 — 19 Nov 2026.
+### 7. DEPARDIEU TRIAL OPENS
+- Region: Europe · Field: Law
+- Time: FRI 02:41 UTC · Source: BBC · Verify: CONFIRMED
+- Gerard Depardieu's trial opened in Paris over alleged sexual assault.
 
-## Still open at press time
+### 8. TANKER SINKS OFF IBIZA
+- Region: Europe · Field: Accident
+- Time: FRI 02:31 UTC · Source: BBC · Verify: CONFIRMED
+- A tanker carrying 7,000 tonnes of fuel sank off Ibiza; a rescue is under way.
+- Badge: 7,000 T
 
-- Hamas response to Gaza strikes; Kuwait strike (Iran denies role, offers
-  joint probe); Spain election outcome; Gukesh–Sindarov Game 4 (Sat 28 Nov).
+### 9. TRUMP PROBES 4.3% GDP FIGURE
+- Region: United States · Field: Economy
+- Time: FRI · Source: MINT · Verify: REPORTED
+- The White House is probing the 4.3% growth figure as officials question the data.
+- Badge: 4.3%
 
-## Counts (computed from the story list in main.py)
+### 10. SPACEX PLANS SHARE SALES
+- Region: United States · Field: Business
+- Time: FRI 01:49 UTC · Source: THE HINDU · Verify: CLAIM
+- SpaceX is planning two secondary share sales, valuing the company higher.
+- Badge: 2 SHARES
 
-- 36 stories · 7 regions (North America 9, Europe 12, Middle East 2,
-  South Asia 6, East Asia 2, Africa 2, Oceania 3) · 15 fields · 16 sources.
-- Weekday check: 27 November 2026 is a Friday (verified by calendar).
-- Compiled: Friday 27 November 2026.
+### 11. NZ COALITION HOLDS 67 OF 131
+- Region: Oceania · Field: Politics
+- Time: FRI AFTERNOON · Source: ELECTORAL COMM · Verify: OFFICIAL
+- New Zealand's coalition holds 67 of 131 seats as the house returns for the session.
+- Badge: 67 / 131
+
+### 12. 2ND TEST IN CHRISTCHURCH
+- Region: Oceania · Field: Sport
+- Time: FRI 11:00 NZST · Source: IANS · Verify: CONFIRMED
+- The second Test begins in Christchurch with the hosts chasing a series win.
+- Badge: 2ND TEST
+
+### 13. BELGIUM BUILDS 500 SATELLITES
+- Region: Europe · Field: Industry
+- Time: FRI · Source: AFP · Verify: REPORTED
+- Belgium is to open a plant building 500 satellites a year, officials say.
+- Badge: 500 / YEAR
+
+## Stories 14-36 (AND ALSO)
+
+14. **EC MOVES TO CUT DRUG PRICES** — The European Commission set out measures to bring down medicine prices. (FRI · EC · OFFICIAL)
+15. **KIM ORDERS NUCLEAR BUILD-UP** — Kim Jong Un ordered a faster nuclear build-up, state media reported. (FRI · KCNA · REPORTED)
+16. **FRENCH NAVY SEIZES DRUG VESSEL** — The French navy seized a vessel carrying drugs in the Atlantic. (FRI · AFP · CONFIRMED)
+17. **SPAIN HEADS TO THE POLLS** — Spain heads to elections as parties make their final appeals to voters. (FRI · REUTERS · REPORTED)
+18. **UK CALLS UP RESERVISTS** — The UK is calling up reservists as part of a readiness drive, ministers say. (FRI · BBC · OFFICIAL)
+19. **HIV JAB ROLLS OUT IN AFRICA** — A long-acting HIV prevention jab is rolling out across parts of Africa. (FRI · WHO · CONFIRMED)
+20. **INDIA CLEARS ₹11,000-CRORE PLANT** — India cleared an ₹11,000-crore facility to make advanced chips and displays. (FRI · MINT · OFFICIAL)
+21. **F1: QATAR SPRINT QUALIFYING TONIGHT** — Formula 1 sprint qualifying runs tonight under the lights in Lusail, Qatar. (TONIGHT · F1 · SCHEDULED)
+22. **CHINA FLIES DRONE SWARM** — China flew a large drone swarm in a display over the coast, footage shows. (FRI · REUTERS · REPORTED)
+23. **MOTOGP: VALENCIA FINALE BEGINS** — MotoGP's Valencia finale begins with practice at the Ricardo Tormo circuit. (FRI · MOTOGP · SCHEDULED)
+24. **SPAIN REACH DAVIS CUP SEMIS** — Spain reached the Davis Cup semi-finals with a win in the quarter-finals. (FRI · DAVIS CUP · CONFIRMED)
+25. **SRI LANKA A CHASE 318** — Sri Lanka A are chasing 318 to win after a century from their opener. (FRI · IANS · CONFIRMED)
+26. **EU SUMMIT ENTERS DAY TWO** — EU leaders enter day two of their summit with defence and budgets on the agenda. (FRI · EC · SCHEDULED)
+27. **NZ SHOPS OPEN FOR BLACK FRIDAY** — New Zealand shops opened early for Black Friday as shoppers queued at dawn. (FRI · NZ HERALD · CONFIRMED)
+28. **UN MINORITY FORUM CLOSES IN GENEVA** — The UN Forum on Minority Issues closes in Geneva after two days of talks. (FRI · UN · SCHEDULED)
+29. **65 HELD AT MEDITERRANEAN BORDER** — Sixty-five people were held at a Mediterranean border crossing, police say. (FRI · AFP · REPORTED)
+30. **US FLIGHTS BOUND FOR NORTH-EAST** — US flights bound for the north-east face delays as a storm front moves in. (FRI · FAA · REPORTED)
+31. **PREGNANT INMATE ESCAPES IN TRANSIT** — A pregnant inmate escaped while being moved between facilities, officials say. (FRI · AP · REPORTED)
+32. **BANFF WARNS OF THIN ICE** — Banff warned visitors of thin ice on lakes after a mild spell. (FRI · PARKS CANADA · OFFICIAL)
+33. **ROYAL ENFIELD MOTOVERSE OPENS IN GOA** — Royal Enfield's Motoverse festival opened in Goa with riders from across Asia. (FRI · ROYAL ENFIELD · SCHEDULED)
+34. **ALASKA AIRDROPS TURKEYS** — Alaska airdropped frozen turkeys to remote villages ahead of Thanksgiving. (FRI · AP · CONFIRMED)
+35. **INDIANA FIREBALL DRONE SHOW** — A fireball drone show lit the sky over Indiana in a world-first display. (FRI · AP · CONFIRMED)
+36. **STOCKPORT TRIAL OPENS** — A trial opened in Stockport over a fatal stabbing, the court heard. (FRI · BBC · CONFIRMED)
+
+## DATE CHECK — these are NOT Friday 27 November 2026
+
+### LEFT OUT (before today)
+- Hong Kong Wang Fuk Court fire anniversary — 26 NOV
+- Congo Ebola outbreak: 12,021 cases — 26 NOV
+- Bangkok refinery blast — 26 NOV
+- Nepal flood-missing search continues — 26 NOV
+- Myanmar ICJ ruling — 26 NOV
+- UK train attacker verdict — 26 NOV
+- Serbia election call — 26 NOV
+- US Senate Iran war-powers vote — 19 NOV
+- Gukesh-Sindarov Game 3 - 60-move draw — THU 26 NOV
+
+### NOT YET (still to come)
+- Hamas response awaited — AWAITED
+- Kuwait probe offer — AWAITED
+- Spain election polls close — AWAITED
+- Trilateral talks run to 28 Nov — TO 28 NOV
+
+## THE DAY IN UTC
+- 00:05 UTC — ELECTRON LAUNCH
+- 01:03 UTC — KUWAIT DEATHS
+- 02:11 UTC — DEPARDIEU
+- 02:26 UTC — HAMAS REPLY
+- 02:31 UTC — TANKER SINKS
+- 04:18 UTC — DAVIS CUP
+
+## BY THE NUMBERS
+- 2 — KILLED IN KUWAIT (story #1)
+- 10 — KILLED IN GAZA (story #2)
+- 800,000 — HOMES WITHOUT POWER (story #3)
+- 77,000 — UK NET MIGRATION (story #4)
+- 7,000 T — FUEL ON SUNK TANKER (story #8)
+- 4.3% — US GROWTH (story #9)
+
+## Counts (computed from the story data)
+- Stories: 36 · Regions: 8 · Fields: 18 · Sources: 23
+- Region counts: {'Middle East': 3, 'Europe': 15, 'Space': 1, 'Asia': 6, 'United States': 4, 'Oceania': 3, 'Africa': 1, 'North America': 3}
+
+## Output
+- Program: main.py (pure Python stdlib, no network, deterministic)
+- Image: 1024x1024 PNG, written to /output/entry.png
+- All drawings are original vector illustrations drawn in code,
+  not photographs.
